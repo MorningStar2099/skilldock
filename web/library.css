@@ -1,0 +1,464 @@
+.sk-tools {
+  margin-top: 16px;
+  gap: 18px;
+}
+.sk-tools label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sk-tools label em {
+  background: var(--hover);
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+.sk-drop {
+  flex: 1;
+  min-height: 46px;
+  border: 1px dashed color-mix(in srgb, var(--accent) 40%, var(--edge));
+  color: var(--accent);
+  background: var(--card);
+  border-radius: 13px;
+  justify-content: flex-start;
+  padding: 0 16px;
+}
+.sk-drop span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.sk-drag::after {
+  content: "释放文件夹，导入到本地技能库";
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 16px;
+  border: 3px dashed var(--accent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--wash) 94%, transparent);
+  color: var(--accent);
+  font-size: 24px;
+  font-weight: 650;
+  z-index: 800;
+  pointer-events: none;
+}
+#placements {
+  width: min(790px, 92vw);
+  max-height: 90vh;
+}
+#placements[open] {
+  display: flex;
+  flex-direction: column;
+}
+#placements h2 {
+  font-size: 17px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+#placements select {
+  max-width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+#placements label {
+  margin: 0 0 14px;
+}
+#targetList {
+  margin: 12px 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  min-height: 100px;
+}
+.target-row {
+  padding: 13px 6px;
+  border-bottom: 1px solid var(--edge);
+}
+.target-row small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.target-row img {
+  width: 29px;
+  height: 29px;
+  object-fit: contain;
+}
+.target-row .mc-label {
+  font-size: 11px;
+  padding: 1px 6px;
+}
+#targetQ {
+  flex: none;
+}
+.foot button.sk-mini {
+  width: auto;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  padding: 4px 6px;
+  flex: none;
+  background: var(--wash);
+  font-weight: 600;
+}
+.foot .sk-mini svg {
+  width: 14px;
+  height: 14px;
+}
+.foot {
+  gap: 5px;
+}
+.foot .origin {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
+}
+#skillFolder {display:none!important}
+.card .brand-stack {display:flex;align-items:center}
+.card {container-type:inline-size}
+@container (width < 330px) {
+  .brand-stack > *:not(:first-child) { display:none }
+  .brand-stack {font-size:0}
+}
+.list .foot .origin {
+  max-width: 68px;
+}
+#board {
+  max-width: 100vw;
+  max-height: 100dvh;
+  width: calc(100vw - 34px);
+  height: calc(100dvh - 34px);
+  padding: 0;
+  border-radius: 17px;
+  overflow: hidden;
+}
+#board[open] {
+  display: flex;
+  flex-direction: column;
+}
+.cb-head,
+.cb-foot {
+  padding: 12px 18px;
+  flex: none;
+  gap: 8px;
+}
+.cb-head {
+  border-bottom: 1px solid var(--edge);
+}
+.cb-head > svg {
+  color: var(--accent);
+}
+.cb-head small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 0;
+}
+.cb-head button,
+.cb-foot button,
+.cb-head select,
+.cb-foot select {
+  font-size: 13px;
+  height: 34px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+.cb-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(292px, 24vw, 405px);
+  flex: 1;
+  min-height: 0;
+}
+#cb-view {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--muted) 28%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 19px 19px;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+#cb-view:active {
+  cursor: grabbing;
+}
+#cb-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+#cb-lines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+}
+.cb-line {
+  stroke: color-mix(in srgb, var(--muted) 72%, var(--edge));
+  stroke-width: 2;
+  fill: none;
+}
+.cb-line.passed {
+  stroke: var(--accent);
+}
+.cb-hit {
+  cursor: pointer;
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+}
+.cb-hit:hover {
+  stroke: #dc644633;
+}
+.cb-guide,
+.cb-zoom {
+  position: absolute;
+  background: var(--card);
+  color: var(--muted);
+  border: 1px solid var(--edge);
+  box-shadow: var(--shade);
+  font-size: 12px;
+  border-radius: 10px;
+}
+.cb-guide {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 15px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cb-zoom {
+  bottom: 16px;
+  right: 18px;
+  gap: 5px;
+  padding: 4px;
+}
+.cb-zoom button {
+  height: 26px;
+  padding: 0 9px;
+}
+#cb-scale {
+  min-width: 36px;
+  text-align: center;
+}
+.cb-node {
+  position: absolute;
+  width: 224px;
+  height: 100px;
+  background: var(--card);
+  padding: 14px 15px;
+  border: 1.5px solid var(--edge);
+  box-shadow: 0 4px 14px #1726490b;
+  border-radius: 14px;
+  cursor: move;
+}
+.cb-node:hover,
+.cb-node.selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.cb-node.active {
+  border-color: #e49e41;
+  box-shadow: 0 0 0 4px #e3a34722;
+}
+.cb-node strong {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+}
+.cb-symbol {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+  color: #5482d3;
+  background: #5689e51a;
+}
+.cb-node.ai .cb-symbol {
+  background: #8c6bd91a;
+  color: #946dde;
+}
+.cb-node.review .cb-symbol {
+  background: #da912c19;
+  color: #d49432;
+}
+.cb-node.output .cb-symbol {
+  background: var(--wash);
+  color: var(--accent);
+}
+.cb-nodefoot {
+  margin-top: 9px;
+  border-top: 1px solid var(--edge);
+  padding-top: 7px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.cb-nodefoot span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cb-port {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  background: var(--card);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  top: 43px;
+  cursor: crosshair;
+}
+.cb-port:hover {
+  background: var(--accent);
+  transform: scale(1.3);
+}
+.cb-port.in {
+  left: -7px;
+}
+.cb-port.out {
+  right: -7px;
+}
+#cb-inspector {
+  padding: 20px;
+  overflow: auto;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--edge);
+}
+#cb-inspector h2 {
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+#cb-inspector textarea,
+#cb-inspector input {
+  padding: 9px 11px;
+  border-radius: 10px;
+  font-size: 13px;
+  resize: vertical;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+#cb-inspector button {
+  font-size: 13px;
+}
+#cb-inspector pre {
+  max-height: 250px;
+  overflow: auto;
+  background: var(--hover);
+  padding: 12px;
+  border-radius: 9px;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.cb-result {
+  margin: 18px 0;
+}
+.cb-result button {
+  margin-top: 8px;
+}
+.cb-foot {
+  border-top: 1px solid var(--edge);
+}
+#cb-status {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 1240px) {
+  .sk-drop span {
+    display: none;
+  }
+  .sk-tools {
+    gap: 10px;
+  }
+  .card .foot {
+    gap: 3px;
+  }
+  .foot button.sk-mini {
+    padding: 4px 5px;
+  }
+  .list .foot {
+    flex-wrap: nowrap;
+  }
+}
+
+#modal:has(.movePick) {width:min(740px,94vw)}
+#modal:has(.movePick) .inner {max-height:68vh}
+.moveBar,.moveOutcome {display:flex;align-items:center;gap:9px;background:var(--card);padding:8px 0;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--edge)}
+.moveBar button {padding:7px 9px;font-size:12px;color:var(--accent)}
+.moveBar button:hover {background:var(--wash)}
+.moveBar label,.cleanChoice label {display:flex;align-items:center;gap:10px;cursor:pointer;margin:0}
+.moveBar label {font-size:13px;font-weight:600;padding-left:14px}
+.moveBar span {color:var(--muted)}
+.cleanChoice {cursor:default;padding:0 12px 0 0}
+.cleanChoice label {padding:11px 0 11px 13px;min-width:0;flex:1}
+.cleanChoice label input,.moveBar label input {margin:0}
+.cleanChoice b,.cleanChoice button {flex:none;white-space:nowrap}
+.cleanChoice button {font-size:12px;padding:7px 10px}
+.moveSummary {font-weight:600;border-top:1px solid var(--edge);font-size:13px}
+.moveOutcome {color:var(--accent)}
+.moveFeedback .warn {display:block;margin-top:6px;font-size:12px}
+#modal:has(.movePick) .actions{padding-top:12px}
+#modal [hidden]{display:none!important}
+
+.scanBox,.copyBox {background:var(--card);border:1px solid var(--edge);padding:20px 24px;border-radius:16px;margin-bottom:18px}
+.scanBox .row,.copyBox .row {gap:12px}
+.scanIcon {display:grid;place-items:center;background:var(--wash);color:var(--accent);border-radius:12px;width:44px;height:44px;flex:none}
+.scanBox h3 {margin:0;font-size:16px}
+.scanPath {margin:17px 0 14px}
+.scanPath input {flex:1;min-width:0;height:39px;border:1px solid var(--edge);background:var(--bg);color:var(--text);padding:0 12px;border-radius:9px}
+.scanPath button,.copyRow button {flex:none}
+#scanLive {font-size:12px;color:var(--muted)}
+#scanLive strong,.copyBox strong,.copiesFlag {color:var(--accent);font-weight:650}
+#scanLive small {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:rtl;text-align:left}
+.scanLine {margin-top:9px;height:3px;border-radius:4px;overflow:hidden;background:var(--wash)}
+.scanLine:before {content:"";display:block;height:100%;width:32%;background:var(--accent);animation:scanning 1.5s ease-in-out infinite alternate}
+@keyframes scanning {to{transform:translateX(215%)}}
+.copyBox {padding:16px 18px;margin:16px 0;font-size:13px}
+.copyBox>.row:first-child {margin-bottom:10px;justify-content:space-between;color:var(--muted)}
+.copyRow {border-top:1px solid var(--edge);padding:10px 0}
+.copyRow small {white-space:normal;word-break:break-all}
+.copyRow button {font-size:12px;padding:6px 9px}
+
+.bar:has([data-id="copies"]) {flex-wrap:wrap}
+@media(max-width:1250px){.bar:has([data-id="copies"]) .tabs button{padding:7px 8px}}
+#modal:has(.movePick) #problem {max-height:62px;overflow:auto}
+
+/* WebView2 may report a coarse primary pointer even with a mouse connected.
+   Keep space reserved so the card layout does not shift on hover. */
+.card[data-a="skill"] .foot > button {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition: opacity 120ms ease, transform 140ms var(--ease), background-color 140ms ease;
+}
+.card[data-a="skill"]:hover .foot > button,
+.card[data-a="skill"]:focus-visible .foot > button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+/* Keep keyboard navigation usable without retaining pointer focus after a click. */
+.card[data-a="skill"]:has(:focus-visible) .foot > button {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .card[data-a="skill"] .foot > button {transition: none !important;transform: none !important}
+}

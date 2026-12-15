@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SkillDock</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/assets.js"></script>
+    <link rel="stylesheet" href="/tasks.css" />
+    <link rel="stylesheet" href="/mcp.css" />
+    <script defer src="/mcp.js"></script>
+    <script defer src="/tasks.js"></script>
+    <link rel="stylesheet" href="/library.css" />
+    <script defer src="/library.js"></script>
+    <script defer src="/canvas.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <aside></aside>
+    <main>
+      <header></header>
+      <div id="scroll"><div id="page" aria-live="polite"></div></div>
+    </main>
+    <input hidden id="skillFolder" type="file" webkitdirectory multiple />
+    <dialog id="placements"></dialog>
+    <dialog id="board"></dialog>
+    <dialog id="panel"></dialog>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <title>SkillDock</title>
+  <defs>
+    <radialGradient id="tile" cx=".19" cy="0" r="1.18">
+      <stop stop-color="#194459"/><stop offset=".53" stop-color="#0d213a"/><stop offset="1" stop-color="#071226"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".27" y2="1">
+      <stop stop-color="#6dc7c8"/><stop offset=".49" stop-color="#18364e"/><stop offset="1" stop-color="#050c1d"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".1" y1=".65" x2=".92" y2=".13">
+      <stop stop-color="#05c29f"/><stop offset=".46" stop-color="#4ff6c7"/><stop offset="1" stop-color="#b3fff1"/>
+    </linearGradient>
+    <linearGradient id="bridge" x1="0" y1=".1" x2="1" y2=".9">
+      <stop stop-color="#88ffda"/><stop offset=".5" stop-color="#1ae6ce"/><stop offset="1" stop-color="#08b8e4"/>
+    </linearGradient>
+    <linearGradient id="foot" x1=".05" y1=".45" x2=".85" y2=".82">
+      <stop stop-color="#56e6ff"/><stop offset=".55" stop-color="#1abeff"/><stop offset="1" stop-color="#347afa"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="126" height="126" rx="31" fill="url(#rim)"/>
+  <rect x="2.5" y="2.5" width="123" height="122" rx="29.5" fill="url(#tile)"/>
+  <path fill="url(#foot)" d="M96 70 64 87 40 74Q37 72 34 74L21 81Q17 83 21 86L57 106Q64 110 71 106L102 89Q109 85 109 79Q109 73 98 69Z"/>
+  <path fill="url(#top)" d="M32 58 64 41 88 54Q91 56 94 54L107 47Q111 45 107 42L71 22Q64 18 57 22L26 39Q19 43 19 49Q19 55 30 59Z"/>
+  <path fill="url(#bridge)" d="M19 49Q19 43 26 39L34 35 102 71Q109 75 109 79Q109 85 102 89L94 93 26 57Q19 53 19 49Z"/>
+  <path fill="#fff" opacity=".37" d="M25 40 57 22Q64 18 71 22L106 42 70 23.7Q64 20.6 58 23.7Z"/>
+  <path fill="#fff" opacity=".28" d="M34 35 102 71Q109 75 109 79Q107 75 101 72.7L32 36Z"/>
+</svg>

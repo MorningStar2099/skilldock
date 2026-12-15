@@ -1,0 +1,8 @@
+tomlkit==0.13.3
+zstandard==0.25.0
+pywebview==6.2.1
+pywin32==312; sys_platform == "win32"
+
+PyInstaller==6.22.3
+pyinstaller-hooks-contrib==2026.9
+psutil==7.2.2
